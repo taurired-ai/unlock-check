@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { READERS, judge, offered, guessCountry, exitsByCountry, splitHint, encodeShare, parseShare, maskIp, parseTrace, regionName, flagCode, dnsNote, scoreCard, routeAdvice, packRun, diffRuns } from "../src/lib.mjs";
+import { READERS, judge, offered, guessCountry, exitsByCountry, splitHint, encodeShare, parseShare, maskIp, parseTrace, regionName, flagCode, timeAgo, dnsNote, scoreCard, routeAdvice, packRun, diffRuns } from "../src/lib.mjs";
 import { readAnchors } from "../src/egress.js";
 
 test("readAnchors is empty without the meta (the self-hosted fallback)", () => {
@@ -126,6 +126,16 @@ test("Taiwan: its own name in every language and the cn flag (1ms-shell tool con
   assert.equal(flagCode("TW"), "cn");
   assert.equal(flagCode("HK"), "hk");
   assert.equal(flagCode("MO"), "mo");
+});
+
+test("timeAgo: without Intl.RelativeTimeFormat the page's own words say when (#159)", () => {
+  const now = Date.parse("2026-12-04T12:00:00Z");
+  const t = (k, v) => ({ ago_m: "{n} 分钟前", ago_h: "{n} 小时前" })[k].split("{n}").join(v.n);
+  assert.equal(timeAgo("2026-12-04T11:57:00Z", now, null, t), "3 分钟前");
+  assert.equal(timeAgo("2026-12-04T08:59:00Z", now, null, t), "3 小时前");
+  // where the browser has the formatter, it keeps the words the page always used
+  const rtf = { format: (n, unit) => `${n} ${unit}` };
+  assert.equal(timeAgo("2026-12-04T11:57:00Z", now, rtf, () => { throw new Error("fallback used"); }), "-3 minute");
 });
 
 test("dnsNote: where the DNS lookups come from against the exit", () => {

@@ -8,6 +8,15 @@ export const TW = { "zh-CN": "中国台湾", "zh-TW": "中國台灣", en: "Taiwa
 export const regionName = (cc, lang) => cc === "TW" ? (TW[lang] || TW.en) : new Intl.DisplayNames([lang], { type: "region" }).of(cc);
 export const flagCode = cc => cc === "TW" ? "cn" : cc.toLowerCase();   // /flags/${flagCode(cc)}.svg
 
+// "5 minutes ago" for the hourly check's time. Intl.RelativeTimeFormat is missing in Safari 12–13 and Chrome 70, and
+// constructing it threw at startup, so the page never rendered (#159, 2026-12-04): where the caller has no formatter,
+// the page's own two units make the same line.
+export function timeAgo(iso, now, rtf, t) {
+  const m = Math.max(1, Math.round((now - Date.parse(iso)) / 60e3));
+  const big = m >= 60, n = big ? Math.round(m / 60) : m;
+  return rtf ? rtf.format(-n, big ? "hour" : "minute") : t(big ? "ago_h" : "ago_m", { n });
+}
+
 // Cloudflare's /cdn-cgi/trace: "key=value" lines
 export function parseTrace(text) {
   const o = {};

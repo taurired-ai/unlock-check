@@ -172,8 +172,11 @@
     .then(r => r.ok ? r.json() : null).then(j => j && j.v === 1 && j.services && Date.now() - Date.parse(j.at) < 3 * 3600e3 ? j : null).catch(() => null));
   watch();                                                     // asked at once: the first answers don't wait for it
   const watchBad = id => { const w = S.w && S.w.services[id]; return !!w && w.s !== "ok" && w.streak >= 2; };
-  const RTF = new Intl.RelativeTimeFormat(LANG, { numeric: "auto" });
-  const ago = iso => { const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60e3)); return m < 60 ? RTF.format(-m, "minute") : RTF.format(-Math.round(m / 60), "hour"); };
+  // Safari 12–13 and Chrome 70 have no Intl.RelativeTimeFormat, and constructing it threw here at startup, so the
+  // whole page never rendered (#159, 2026-12-04): build it only where it exists, and timeAgo() falls back to the
+  // page's own "N minutes ago" words.
+  const RTF = typeof Intl.RelativeTimeFormat === "function" ? new Intl.RelativeTimeFormat(LANG, { numeric: "auto" }) : null;
+  const ago = iso => timeAgo(iso, Date.now(), RTF, t);
   // Which resolver this connection's DNS lookups go through: the browser looks up a name nobody else has
   // (<token>-u.<zone>), and the dns tool's name server (github.com/yt1988/dns-test) answers it on
   // port 2053 with the resolvers it saw for that token. The resolver addresses stay on this page: share links and the

@@ -96,7 +96,7 @@ export async function build({ check = false } = {}) {
   const stJs = (await transform(stSrc, { loader: "js", minify: true, target: "es2019", legalComments: "none" })).code, stName = `status.${hash(stJs)}.js`;
 
   // the strings the browser needs; the page's own text is already in the HTML
-  const RUNTIME = /^(name|fd_\w+|v_\w+|how_\w+|why_\w+|note_\w+|watch_\w+|dns_\w+|pl_\w+|id_\w+|ln_\w+|pr_\w+|sp_\w+|start|idle|fo_\w+|ex_\w+|tz_\w+|wait_\w+|ip_\w+|ipq_title|vh_\w+|th_\w+|egress_link|ck_link|progress|done|rerun|running|hide|show|share|share_text|test_mine|share_bad|err_blocked|join)$/;
+  const RUNTIME = /^(name|fd_\w+|v_\w+|how_\w+|why_\w+|note_\w+|watch_\w+|ago_\w+|dns_\w+|pl_\w+|id_\w+|ln_\w+|pr_\w+|sp_\w+|start|idle|fo_\w+|ex_\w+|tz_\w+|wait_\w+|ip_\w+|ipq_title|vh_\w+|th_\w+|egress_link|ck_link|progress|done|rerun|running|hide|show|share|share_text|test_mine|share_bad|err_blocked|join)$/;
   const path = slug => "/" + (slug ? slug + "/" : "");
   const N = SERVICES.length;
   const pages = [], files = {};

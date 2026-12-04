@@ -157,7 +157,15 @@ additions go at the end of each section.
 
 ## Visitor-facing text
 
-- **Roles, not internal hosts.** (2026-11-24) The privacy answer named the status host and the name server by domain.
+- **Older browsers get the page's own words for "N minutes ago".** (2026-12-04) `Intl.RelativeTimeFormat` is not in Safari
+  12–13 or Chrome 70, and `src/app.js` constructed it while the page was setting up: the error stopped the whole page
+  from rendering (#159). It is now built only behind a `typeof … === "function"` check, and `timeAgo()` in
+  `src/lib.mjs` falls back to `ago_m` / `ago_h` ("N 分钟前", "N minutes ago") in all ten languages. Tested three ways:
+  the pure function with and without a formatter, every language's shipped strings through the fallback, and the built
+  bundle's single guarded construction; measured in WebKit with the API deleted — the main page renders its 154 rows
+  with no page error, while the old call throws "not a constructor". `Intl.NumberFormat` unit formatting is not used
+  anywhere on the page, so it needs no guard; `Intl.DisplayNames` is already behind `try/catch` in `country()`.
+
   The site rule is that internal measurement and helper hosts never appear where a visitor can see them, so the
   answer now says "our server in Tokyo" and "this site's name server" in all ten languages. `test/hosts.test.mjs`
   scans the i18n files, every built page, the README and llms.txt for them; the code that builds those requests
