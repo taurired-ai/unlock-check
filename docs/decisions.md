@@ -94,6 +94,16 @@ additions go at the end of each section.
 - **Not included**: Sora (the app closed in 2026), PlayStation Store (not region-locked), Midjourney (its pages refuse
   other sites); checks that need a third party's embedded API keys or that submit sign-up forms. The full list, with a
   reason for each, is in coverage.md. (2026-11-04)
+- **Meta Muse (muse.ai) is a reachability guess, with no country list.** (2026-12-16, audit #187 item 4) Checked
+  from the US and Japan on 2026-12-16: `muse.ai/` serves the landing page from any country (`x-matched-path:
+  /oidc/logged-out`), `/robots.txt` is `Access-Control-Allow-Origin: *` and answers 200 (a reachability probe),
+  `/signup`, `/login` and `/home` answer 401 without a Meta login, and the site has no `cdn-cgi/trace` and no public
+  region API a page can read (a `/unavailable` page exists but the landing page does not redirect to it). Meta's
+  newsroom has announced Muse in the US (2026-09-08), Canada, Singapore (2026-10-28), Australia (2026-11-17), the UK
+  (2026-11-24) and the EU (2026-12-07), but publishes no complete list, so the service is offered as a reachability
+  guess: it opens, and the page shows the country the other services see; it does not claim whether sign-up works.
+  The Muse service page says so in its FAQ in all ten languages. The "AI sign-up check" hub waits until AI assistant
+  referrals hold at 20+ a week (they were about 12 a day on 2026-12-16).
 - **Wikipedia's block check** (whether an address is blocked from editing as an open proxy or hosting range): its API
   answers any site (`origin=*`) and names the blocked range. It is the one identity signal a page can read for free.
   (2026-11-04)

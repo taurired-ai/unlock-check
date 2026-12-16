@@ -39,7 +39,7 @@ export default {
   svc_h1: "Does {name} work on your IP?",
   svc_intro: "Your browser tests {name} over the route you normally use for it.",
   svc_kw: "{name} unlock test, {name} region check, {name} not available in your country, {name} vpn",
-  alias: { mgtv: "MGTV", tencent: "WeTV, v.qq.com", bilibili: "BiliBili", netease: "NetEase Music", max: "Max, HBO", pluto: "PlutoTV", espn: "ESPN Plus", appletv: "Apple TV" },
+  alias: { mgtv: "MGTV", tencent: "WeTV, v.qq.com", bilibili: "BiliBili", netease: "NetEase Music", max: "Max, HBO", pluto: "PlutoTV", espn: "ESPN Plus", appletv: "Apple TV", muse: "Muse, Muse AI, muse.ai" },
 
   v_ok: "Works",
   v_no: "Blocked",
@@ -250,6 +250,8 @@ export default {
   a_netflix: "Not always. Netflix limits many proxy and data center IPs to Netflix originals. Telling this needs the text of a title's page, and browsers don't let one site read another's content, so only the region can be checked here. To be sure, try playing a title that isn't a Netflix original.",
   q_gemini: "Why might Gemini not work in a supported country?",
   a_gemini: "Google locates IPs with its own database, which can disagree with other services. A common case is a proxy IP that Google places in mainland China. Google doesn't let pages read that location, so Gemini's result is a guess based on where other services place you. Opening Gemini itself is the final test.",
+  q_muse: "Why can't this page tell whether Meta Muse works in my country?",
+  a_muse: "Meta hasn't published a complete list of countries where Meta Muse is available, and muse.ai has no public region API that another page can read. Its landing page opens from any country, so the page can only check that it opens and show the country other services see. Meta's newsroom has announced Meta Muse in the US, Canada, Singapore, Australia, the UK and the EU (as of December 2026); whether sign-up works elsewhere depends on Meta's own checks, which this page can't read.",
   q_no: "{name} says blocked, but my proxy is in a supported country?",
   a_no: "Each service locates IPs with its own database, and they don't always agree: the same proxy can be in Japan for one service and in Hong Kong for another. Some services also turn away data center IPs and known VPNs. The country shown is the one {name} itself sees. Try another server; a home broadband IP usually gets through more often.",
   faq: [

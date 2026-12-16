@@ -147,6 +147,7 @@ export async function build({ check = false } = {}) {
         [f(T("q_how")), esc(f(T(how)))]];
       if (s.id === "netflix") out.push([f(T("q_netflix")), esc(T("a_netflix"))]);
       if (s.id === "gemini") out.push([f(T("q_gemini")), esc(T("a_gemini"))]);
+      if (s.id === "muse") out.push([f(T("q_muse")), esc(T("a_muse"))]);
       out.push([f(T("q_no")), esc(f(T("a_no")))]);
       return out;
     };

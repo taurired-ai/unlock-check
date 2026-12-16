@@ -36,7 +36,7 @@ export default {
   svc_h1: "¿Funciona {name} con tu IP?",
   svc_intro: "Tu navegador prueba {name} por la ruta que usas normalmente.",
   svc_kw: "{name} desbloqueo, {name} región, {name} no disponible en tu país, {name} vpn",
-  alias: {},
+  alias: { muse: "Muse, Muse AI, muse.ai" },
 
   v_ok: "Disponible",
   v_no: "Bloqueado",
@@ -247,6 +247,8 @@ export default {
   a_netflix: "No siempre. Netflix limita muchas IP de proxy y de centro de datos a sus producciones originales. Para saberlo habría que leer el texto de la página de un título, y los navegadores no dejan que un sitio lea el contenido de otro, así que aquí solo se puede comprobar la región. Para salir de dudas, intenta reproducir un título que no sea original de Netflix.",
   q_gemini: "¿Por qué Gemini puede no funcionar en un país admitido?",
   a_gemini: "Google ubica las IP con su propia base de datos, que puede no coincidir con la de otros servicios. Un caso habitual es una IP de proxy que Google ubica en China continental. Google no deja que las páginas lean esa ubicación, así que el resultado de Gemini es una estimación basada en dónde te ubican otros servicios. La prueba definitiva es abrir Gemini.",
+  q_muse: "¿Por qué esta página no puede decir si Meta Muse funciona en mi país?",
+  a_muse: "Meta no ha publicado la lista completa de países donde está disponible Meta Muse, y muse.ai no tiene una API pública de región que otra página pueda leer. Su página de inicio abre desde cualquier país, así que la página solo puede comprobar que abre y mostrar el país que ven otros servicios. La sala de prensa de Meta ha anunciado Meta Muse en Estados Unidos, Canadá, Singapur, Australia, el Reino Unido y la UE (a diciembre de 2026); si se puede registrar en otros países depende de los controles de Meta, que esta página no puede leer.",
   q_no: "{name} aparece como bloqueado, pero mi proxy está en un país admitido. ¿Por qué?",
   a_no: "Cada servicio ubica las IP con su propia base de datos, y no siempre coinciden: el mismo proxy puede estar en Japón para uno y en Hong Kong para otro. Algunos servicios también rechazan las IP de centro de datos y las VPN conocidas. El país que se muestra es el que ve el propio {name}. Prueba otro servidor; una IP residencial suele pasar con más facilidad.",
   faq: [

@@ -38,7 +38,7 @@ export default {
   svc_h1: "Geht {name} mit deiner IP?",
   svc_intro: "Dein Browser testet {name} über die Route, die du sonst dafür nutzt.",
   svc_kw: "{name} unlock, {name} region, {name} in deinem land nicht verfügbar, {name} vpn",
-  alias: {},
+  alias: { muse: "Muse, Muse AI, muse.ai" },
 
   v_ok: "Verfügbar",
   v_no: "Gesperrt",
@@ -234,6 +234,8 @@ export default {
   a_netflix: "Nicht immer. Netflix beschränkt viele Proxy- und Rechenzentrums-IPs auf Netflix-Eigenproduktionen. Um das zu erkennen, müsste man den Text einer Titelseite lesen, und Browser lassen eine Seite nicht den Inhalt einer anderen lesen. Hier lässt sich daher nur die Region prüfen. Sicher bist du, wenn du einen Titel abspielst, der keine Netflix-Eigenproduktion ist.",
   q_gemini: "Warum geht Gemini manchmal nicht, obwohl das Land unterstützt wird?",
   a_gemini: "Google ortet IPs mit einer eigenen Datenbank, die von anderen Diensten abweichen kann. Ein häufiger Fall: eine Proxy-IP, die Google in Festlandchina verortet. Google lässt Seiten diesen Standort nicht lesen, daher ist das Ergebnis für Gemini eine Schätzung anhand der anderen Dienste. Der endgültige Test ist, Gemini selbst zu öffnen.",
+  q_muse: "Warum kann diese Seite nicht sagen, ob Meta Muse in meinem Land funktioniert?",
+  a_muse: "Meta hat keine vollständige Liste der Länder veröffentlicht, in denen Meta Muse verfügbar ist, und muse.ai hat keine öffentliche Regions-API, die eine andere Seite lesen kann. Seine Startseite lädt aus jedem Land, daher kann diese Seite nur prüfen, ob sie lädt, und das Land zeigen, das andere Dienste sehen. Im Newsroom von Meta wurde Meta Muse für die USA, Kanada, Singapur, Australien, das Vereinigte Königreich und die EU angekündigt (Stand Dezember 2026); ob die Anmeldung anderswo klappt, hängt von Metas eigenen Prüfungen ab, die diese Seite nicht lesen kann.",
   q_no: "{name} zeigt „gesperrt“, aber mein Proxy steht in einem unterstützten Land?",
   a_no: "Jeder Dienst ortet IPs mit seiner eigenen Datenbank, und die stimmen nicht immer überein: Derselbe Proxy liegt für den einen in Japan, für den anderen in Hongkong. Manche Dienste weisen außerdem Rechenzentrums-IPs und bekannte VPNs ab. Angezeigt wird das Land, das {name} selbst sieht. Probier einen anderen Server; eine Privatkunden-IP kommt meist leichter durch.",
   faq: [

@@ -36,7 +36,7 @@ export default {
   svc_h1: "你的 IP 能用 {name} 吗？",
   svc_intro: "你的浏览器会用平时打开 {name} 的线路去测它。",
   svc_kw: "{name} 解锁检测, {name} 地区检测, {name} 不支持地区, {name} 节点",
-  alias: { netflix: "奈飞, 网飞", disney: "迪士尼+, 迪士尼", tiktok: "抖音国际版", gemini: "Gemini 送中", chatgpt: "OpenAI", claude: "Anthropic", x: "推特, Twitter", youtube: "油管", dazn: "体育直播", bilibili: "B站, bilibili, B站港澳台", mgtv: "Mango TV, 芒果TV海外", tencent: "Tencent Video, 腾讯视频海外", iqiyi: "iQIYI, 爱奇艺海外", youku: "Youku, 优酷海外", netease: "网易云, 网易云海外", primevideo: "亚马逊 Prime Video", appletv: "Apple TV", max: "HBO, Max", spotify: "声破天", google: "谷歌", wikipedia: "维基百科", facebook: "脸书", bbc: "BBC", metaai: "Meta 人工智能" },
+  alias: { netflix: "奈飞, 网飞", disney: "迪士尼+, 迪士尼", tiktok: "抖音国际版", gemini: "Gemini 送中", chatgpt: "OpenAI", claude: "Anthropic", x: "推特, Twitter", youtube: "油管", dazn: "体育直播", bilibili: "B站, bilibili, B站港澳台", mgtv: "Mango TV, 芒果TV海外", tencent: "Tencent Video, 腾讯视频海外", iqiyi: "iQIYI, 爱奇艺海外", youku: "Youku, 优酷海外", netease: "网易云, 网易云海外", primevideo: "亚马逊 Prime Video", appletv: "Apple TV", max: "HBO, Max", spotify: "声破天", google: "谷歌", wikipedia: "维基百科", facebook: "脸书", bbc: "BBC", metaai: "Meta 人工智能", muse: "Muse, Muse AI, muse.ai" },
 
   v_ok: "可用",
   v_no: "不可用",
@@ -245,6 +245,8 @@ export default {
   a_netflix: "不一定。Netflix 会把很多代理和机房 IP 限制成只能看 Netflix 自制剧。要判断这一点得读影片页面的内容，而浏览器不允许一个网页读取别的网站的内容，所以这里只能测出地区。想确认的话，找一部非自制的片子播一下。",
   q_gemini: "为什么在支持的地区，Gemini 也可能用不了？",
   a_gemini: "Google 用自己的数据库判断 IP 在哪，结果可能和其他服务不一样，常见的是把代理 IP 认成在中国大陆（俗称「送中」）。Google 不让网页读取这个结果，所以 Gemini 只能按其他服务的判断来推测，最终以实际打开 Gemini 为准。",
+  q_muse: "为什么页面判断不了 Meta Muse 在你的地区能不能用？",
+  a_muse: "Meta 没有公布 Meta Muse 的完整开放地区名单，muse.ai 也没有其他网页能读取的公开地区接口。它的首页在任何地区都能打开，所以页面只能确认它能不能打开，并显示其他服务认为你在哪个国家。Meta 官方新闻室截至 2026 年 12 月宣布开放的地区有美国、加拿大、新加坡、澳大利亚、英国和欧盟；其他地区能不能注册，取决于 Meta 自己的判断，这个页面读不到。",
   q_no: "{name} 显示不可用，可我的代理明明在支持的地区？",
   a_no: "每个服务用自己的 IP 数据库判断位置，结果不一定一样：同一个代理，有的认为在日本，有的认为在香港。另外，有些服务会直接拒绝机房 IP 和已知的 VPN。这里显示的，就是 {name} 自己看到的位置。可以换个节点试试，家宽 IP 一般更容易通过。",
   faq: [

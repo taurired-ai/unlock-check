@@ -35,6 +35,10 @@ test("published lists: the countries people ask about", () => {
   }
   assert.equal(offered(S.peacock, "US"), true); assert.equal(offered(S.peacock, "JP"), false);
   assert.equal(offered(S.chatgpt, null), null);
+  // Muse: no published list, so only the guess — reachable, country from the other services
+  assert.equal(offered(S.muse, "US"), null);
+  assert.deepEqual(judge(S.muse, { reach: true }, "JP"), { v: "reach", cc: "JP", ip: "", how: "guess", why: "unknown" });
+  assert.equal(judge(S.muse, { reach: false }, "JP").v, "fail");
 });
 
 test("readers: real answers (measured 2026-11-01)", () => {

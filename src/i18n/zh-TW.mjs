@@ -36,7 +36,7 @@ export default {
   svc_h1: "你的 IP 能用 {name} 嗎？",
   svc_intro: "你的瀏覽器會用平常開啟 {name} 的路徑測試它。",
   svc_kw: "{name} 解鎖檢測, {name} 地區檢測, {name} 不支援地區, {name} 節點",
-  alias: { netflix: "網飛", disney: "迪士尼+", gemini: "Google Gemini", chatgpt: "OpenAI", claude: "Anthropic", x: "推特, Twitter", dazn: "體育直播", bilibili: "B站", mgtv: "Mango TV", tencent: "騰訊視頻, WeTV", iqiyi: "iQIYI", youku: "Youku", netease: "網易雲", primevideo: "亞馬遜 Prime Video", appletv: "Apple TV", max: "HBO, Max", facebook: "臉書", wikipedia: "維基百科", line: "Line" },
+  alias: { netflix: "網飛", disney: "迪士尼+", gemini: "Google Gemini", chatgpt: "OpenAI", claude: "Anthropic", x: "推特, Twitter", dazn: "體育直播", bilibili: "B站", mgtv: "Mango TV", tencent: "騰訊視頻, WeTV", iqiyi: "iQIYI", youku: "Youku", netease: "網易雲", primevideo: "亞馬遜 Prime Video", appletv: "Apple TV", max: "HBO, Max", facebook: "臉書", wikipedia: "維基百科", line: "Line", muse: "Muse, Muse AI, muse.ai" },
 
   v_ok: "可用",
   v_no: "不可用",
@@ -245,6 +245,8 @@ export default {
   a_netflix: "不一定。Netflix 會把許多代理和機房 IP 限制成只能看 Netflix 原創作品。要判斷這點得讀取影片頁面的內容，但瀏覽器不允許網頁讀取其他網站的內容，所以這裡只能測出地區。想確認的話，可以播一部非原創的影片試試。",
   q_gemini: "為什麼在支援的地區，Gemini 也可能無法使用？",
   a_gemini: "Google 用自己的資料庫判斷 IP 位置，結果可能和其他服務不同，常見的是把代理 IP 判定在中國大陸。Google 不讓網頁讀取這個結果，所以 Gemini 只能依其他服務的判斷來推測，最後還是以實際打開 Gemini 為準。",
+  q_muse: "為什麼頁面判斷不了 Meta Muse 在你的地區能不能用？",
+  a_muse: "Meta 沒有公布 Meta Muse 的完整開放地區名單，muse.ai 也沒有其他網頁能讀取的公開地區介面。它的首頁在任何地區都能打開，所以頁面只能確認它能不能打開，並顯示其他服務認為你在哪個國家。Meta 官方新聞室截至 2026 年 12 月宣布開放的地區有美國、加拿大、新加坡、澳洲、英國和歐盟；其他地區能不能註冊，取決於 Meta 自己的判斷，這個頁面讀不到。",
   q_no: "{name} 顯示不可用，可是我的代理明明在支援的地區？",
   a_no: "每個服務用自己的 IP 資料庫判斷位置，結果不一定相同：同一個代理，有的認為在日本，有的認為在香港。另外，有些服務會直接拒絕機房 IP 和已知的 VPN。這裡顯示的就是 {name} 自己看到的位置。可以換個節點試試，家用寬頻 IP 通常比較容易通過。",
   faq: [

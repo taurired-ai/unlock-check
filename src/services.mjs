@@ -69,6 +69,9 @@ export const SERVICES = [
   { id: "characterai", cat: "ai", name: "Character.AI", site: "https://character.ai/", deny: SANCTIONED, probe: { trace: "https://character.ai/cdn-cgi/trace" } },
   // Meta AI publishes no list of countries: whether it opens is all there is
   { id: "metaai", cat: "ai", name: "Meta AI", site: "https://www.meta.ai/", probe: { reach: "https://www.meta.ai/robots.txt" } },
+  // Meta Muse (muse.ai): no readable endpoint (the landing page opens from any country, sign-up needs a Meta login),
+  // and no complete list of countries — Meta's newsroom names the US, Canada, Singapore, Australia, the UK and the EU
+  { id: "muse", cat: "ai", name: "Muse", site: "https://muse.ai/", probe: { reach: "https://muse.ai/robots.txt" } },
 
   // international streaming
   { id: "netflix", cat: "video", name: "Netflix", site: "https://www.netflix.com/", deny: NETFLIX_NO, src: "https://help.netflix.com/en/node/14164",
@@ -267,7 +270,7 @@ export const SLUG = { chatgpt: "chatgpt", claude: "claude", gemini: "gemini", co
   crunchyroll: "crunchyroll", peacock: "peacock", philo: "philo", kktv: "kktv", tvb: "tvb-anywhere", sbs: "sbs-on-demand", fod: "fod",
   nbc: "nbc", shudder: "shudder", bein: "bein-connect", twitch: "twitch", youtube: "youtube", x: "x-twitter", instagram: "instagram", telegram: "telegram",
   whatsapp: "whatsapp", discord: "discord", reddit: "reddit", dmm: "dmm-tv", zdf: "zdf",
-  metaai: "meta-ai", primevideo: "prime-video", appletv: "apple-tv-plus", max: "hbo-max", hulu: "hulu", paramount: "paramount-plus", pluto: "pluto-tv",
+  metaai: "meta-ai", muse: "muse", primevideo: "prime-video", appletv: "apple-tv-plus", max: "hbo-max", hulu: "hulu", paramount: "paramount-plus", pluto: "pluto-tv",
   tubi: "tubi", espn: "espn-plus", fubo: "fubo", viu: "viu", viki: "viki", bilibilitv: "bilibili-tv", spotify: "spotify", pandora: "pandora",
   deezer: "deezer", soundcloud: "soundcloud", facebook: "facebook", messenger: "messenger", threads: "threads", signal: "signal", line: "line",
   snapchat: "snapchat", pinterest: "pinterest", google: "google", wikipedia: "wikipedia", roblox: "roblox", bbc: "bbc-iplayer", mgtv: "mango-tv",
